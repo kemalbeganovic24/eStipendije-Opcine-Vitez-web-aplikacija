@@ -13,15 +13,29 @@
 
     <groupId>ba.vitez</groupId>
     <artifactId>estipendija-web</artifactId>
-    <version>0.5.0</version>
+    <version>0.6.0</version>
     <name>eStipendija Vitez Web</name>
 
     <properties>
         <!-- Kod je pisan za Javu 21, a radi i na JDK 27 koji koristi desktop projekat. -->
         <java.version>21</java.version>
+        <awssdk.version>2.55.11</awssdk.version>
         <!-- Testovi nad bazom se pokreću posebno: -Dtest.excluded.groups= -->
         <test.excluded.groups>baza</test.excluded.groups>
     </properties>
+
+    <!-- Sve AWS biblioteke u istoj verziji -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>${awssdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <!-- MVC: kontroleri i ugrađeni Tomcat -->
@@ -49,6 +63,18 @@
             <groupId>at.favre.lib</groupId>
             <artifactId>bcrypt</artifactId>
             <version>0.10.2</version>
+        </dependency>
+
+        <!-- Cloudflare R2 (S3 protokol) -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+        </dependency>
+        <!-- Provjera PDF-a, ista verzija kao u desktop aplikaciji -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.8</version>
         </dependency>
 
         <dependency>

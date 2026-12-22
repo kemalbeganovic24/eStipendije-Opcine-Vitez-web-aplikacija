@@ -2,6 +2,7 @@ package ba.vitez.estipendija.service;
 
 import ba.vitez.estipendija.dao.AuditDao;
 import ba.vitez.estipendija.dao.ClanDao;
+import ba.vitez.estipendija.dao.DokumentDao;
 import ba.vitez.estipendija.dao.PrijavaDao;
 import ba.vitez.estipendija.model.Clan;
 import ba.vitez.estipendija.model.Kategorija;
@@ -12,6 +13,7 @@ import ba.vitez.estipendija.model.Srodstvo;
 import ba.vitez.estipendija.model.StatusClana;
 import ba.vitez.estipendija.model.StatusPrijave;
 import ba.vitez.estipendija.model.Student;
+import ba.vitez.estipendija.model.TrazeniDokument;
 import ba.vitez.estipendija.util.Datumi;
 import ba.vitez.estipendija.util.GreskaUnosa;
 import ba.vitez.estipendija.util.NijePronadjeno;
@@ -28,15 +30,17 @@ public class PrijavaService {
 
     private final PrijavaDao prijave;
     private final ClanDao clanovi;
+    private final DokumentDao dokumenti;
     private final KonkursService konkursi;
     private final KategorijaService kategorije;
     private final StudentService studenti;
     private final AuditDao audit;
 
-    public PrijavaService(PrijavaDao prijave, ClanDao clanovi, KonkursService konkursi, KategorijaService kategorije,
-                          StudentService studenti, AuditDao audit) {
+    public PrijavaService(PrijavaDao prijave, ClanDao clanovi, DokumentDao dokumenti, KonkursService konkursi,
+                          KategorijaService kategorije, StudentService studenti, AuditDao audit) {
         this.prijave = prijave;
         this.clanovi = clanovi;
+        this.dokumenti = dokumenti;
         this.konkursi = konkursi;
         this.kategorije = kategorije;
         this.studenti = studenti;
@@ -111,8 +115,32 @@ public class PrijavaService {
             throw new GreskaUnosa("Prijava je već podnesena i ne može se mijenjati.");
         }
         posao.run();
+        PodnosenjeUslovi.zabraniVisak(dokumenti.nadjiTrazene(prijavaId), dokumenti.nadjiPrilozene(prijavaId));
         prijave.oznaciIzmjenu(prijavaId);
         audit.zapisi(korisnik.getId(), "UPDATE", "prijave", prijavaId, opis);
+    }
+
+    /** Traženi dokumenti prijave zajedno s već priloženim PDF-ovima. */
+    public List<TrazeniDokument> dokumenti(long prijavaId) {
+        return PodnosenjeUslovi.spoji(dokumenti.nadjiTrazene(prijavaId), dokumenti.nadjiPrilozene(prijavaId));
+    }
+
+    /** Šta još nedostaje za podnošenje; prazna lista znači da je prijava spremna. */
+    public List<String> stoNedostaje(Prijava prijava, List<TrazeniDokument> dokumenti) {
+        return PodnosenjeUslovi.stoNedostaje(prijava, dokumenti);
+    }
+
+    @Transactional
+    public void podnesi(Korisnik korisnik, long id) {
+        if (!prijave.zakljucajNacrt(id)) {
+            throw new GreskaUnosa("Prijava je već podnesena.");
+        }
+        List<String> nedostaje = stoNedostaje(nadji(korisnik, id), dokumenti(id));
+        if (!nedostaje.isEmpty()) {
+            throw new GreskaUnosa("Prijava se ne može podnijeti:\n" + String.join("\n", nedostaje));
+        }
+        prijave.podnesi(id);
+        audit.zapisi(korisnik.getId(), "STATUS_CHANGE", "prijave", id, "Student je podnio prijavu");
     }
 
     @Transactional

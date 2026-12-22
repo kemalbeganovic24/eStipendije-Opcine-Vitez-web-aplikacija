@@ -60,4 +60,18 @@
   </div>
   <p class="tiho">Mjesečni prihod po članu: <strong>${prikaz.novac(prihodPoClanu)}</strong></p>
 </section>
+<#include "../dokumenti/lista.ftlh">
+
+<#if mozeMijenjati>
+  <section class="kartica odjeljak">
+    <h2>Podnošenje prijave</h2>
+    <#if nedostaje?has_content>
+      <p>Prije podnošenja:</p>
+      <ul><#list nedostaje as n><li>${n}</li></#list></ul>
+    <#else>
+      <p>Prijava je spremna. Nakon podnošenja se više ne može mijenjati.</p>
+      <form method="post" action="/prijave/${prijava.id}/podnesi?_method=PUT" data-potvrda="Podnijeti prijavu? Nakon toga je ne možete mijenjati."><button class="dugme glavno">Podnesi prijavu</button></form>
+    </#if>
+  </section>
+</#if>
 </@o.stranica>

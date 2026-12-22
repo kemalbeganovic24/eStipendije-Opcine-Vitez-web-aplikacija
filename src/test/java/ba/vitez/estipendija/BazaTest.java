@@ -14,7 +14,9 @@ import org.springframework.boot.test.context.SpringBootTest;
         "db.port=${TEST_DB_PORT:3306}",
         "db.username=${TEST_DB_USERNAME:root}",
         "db.password=${TEST_DB_PASSWORD:}",
-        "db.sslMode=DISABLED"
+        "db.sslMode=DISABLED",
+        "app.pohrana=lokalno",
+        "app.documents.dir=${java.io.tmpdir}/estipendija-test"
 })
 abstract class BazaTest {
 

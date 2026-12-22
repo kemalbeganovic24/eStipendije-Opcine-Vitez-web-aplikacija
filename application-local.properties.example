@@ -5,3 +5,11 @@ db.port=20871
 db.username=OVDJE_KORISNIK
 db.password=OVDJE_LOZINKA
 db.truststorePassword=OVDJE_LOZINKA_TRUSTSTOREA
+
+# PDF dokumenti u zajedničkom R2 bucketu.
+# Cloudflare -> R2 -> Manage API tokens -> token "Object Read & Write" za ovaj bucket.
+# Endpoint za EU bucket: https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com (bez naziva bucketa)
+app.pohrana=r2
+r2.endpoint=OVDJE_ENDPOINT
+r2.accessKey=OVDJE_ACCESS_KEY_ID
+r2.secretKey=OVDJE_SECRET_ACCESS_KEY

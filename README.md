@@ -4,8 +4,9 @@ Web dio projekta eStipendija Vitez, u Javi (Spring Boot). Koristi **istu MySQL b
 
 ```
 Desktop (JavaFX)  ──┐
-                    ├──► Aiven MySQL
+                    ├──► Aiven MySQL (podaci)
 Web (Spring Boot) ──┘
+        └──────────────► Cloudflare R2 (PDF dokumenti)
 ```
 
 ## Pokretanje na Windowsu
@@ -23,6 +24,12 @@ Ako ti desktop aplikacija radi, **ne treba ništa podešavati**. Web čita iste 
 
 Ako si podatke držao u `application-local.properties` unutar desktop projekta, kopiraj taj fajl i u ovaj folder.
 
+### PDF dokumenti
+
+Bez podešavanja se PDF-ovi čuvaju samo na tvom računaru, u `~/.estipendija/documents` (isti folder kao desktop). Da ih vidi cijeli tim, u `~/.estipendija/application-local.properties` dodaj `app.pohrana=r2` i `r2.` vrijednosti iz `application-local.properties.example`.
+
+Desktop trenutno čita PDF-ove samo iz lokalnog foldera, pa datoteke iz R2 neće otvoriti dok se i on ne prebaci na R2.
+
 ## Struktura (MVC)
 
 Glavni paket je `src/main/java/ba/vitez/estipendija/`.
@@ -34,6 +41,7 @@ Glavni paket je `src/main/java/ba/vitez/estipendija/`.
 | `controller/` | **Controller**: prima zahtjev, zove servis, bira stranicu |
 | `service/` | Poslovna pravila, validacija i transakcije |
 | `dao/` | Sav SQL |
+| `pohrana/` | PDF datoteke: Cloudflare R2 ili lokalni folder |
 | `config/` | Baza, provjera prijave i uloga, sigurnost |
 | `util/` | Datumi, provjere unosa, lozinke, greške |
 | `src/main/resources/static/` | CSS, JavaScript i slike |

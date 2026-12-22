@@ -8,6 +8,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -56,6 +57,18 @@ class Preglednik {
 
     Odgovor delete(String putanja) {
         return post(putanja + "?_method=DELETE", Map.of());
+    }
+
+    /** Šalje PDF kao forma s enctype="multipart/form-data". */
+    Odgovor datoteka(String putanja, String zahtjevId, byte[] sadrzaj) {
+        String granica = "----estipendija";
+        byte[] pocetak = ("--" + granica + "\r\nContent-Disposition: form-data; name=\"zahtjevId\"\r\n\r\n" + zahtjevId
+                + "\r\n--" + granica + "\r\nContent-Disposition: form-data; name=\"datoteka\"; "
+                + "filename=\"Uvjerenje čćšđž.pdf\"\r\nContent-Type: application/pdf\r\n\r\n").getBytes(StandardCharsets.UTF_8);
+        byte[] kraj = ("\r\n--" + granica + "--\r\n").getBytes(StandardCharsets.UTF_8);
+        return posalji(HttpRequest.newBuilder(URI.create(osnova + putanja))
+                .header("Content-Type", "multipart/form-data; boundary=" + granica)
+                .POST(HttpRequest.BodyPublishers.ofByteArrays(List.of(pocetak, sadrzaj, kraj))));
     }
 
     Odgovor posalji(HttpRequest.Builder zahtjev) {

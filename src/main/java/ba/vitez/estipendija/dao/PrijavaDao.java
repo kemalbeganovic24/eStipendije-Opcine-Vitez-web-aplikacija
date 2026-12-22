@@ -103,4 +103,9 @@ public class PrijavaDao extends BazniDao {
     public void obrisi(long id) {
         baza.update("DELETE FROM prijave WHERE id = ? AND status = 'DRAFT'", id);
     }
+
+    /** Podnošenje: trigger u bazi provjerava rok, dodjeljuje broj protokola i vrijeme zaprimanja. */
+    public void podnesi(long id) {
+        baza.update("UPDATE prijave SET status = 'PODNESENA' WHERE id = ? AND status = 'DRAFT'", id);
+    }
 }

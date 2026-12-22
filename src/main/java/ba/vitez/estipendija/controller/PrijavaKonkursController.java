@@ -8,6 +8,7 @@ import ba.vitez.estipendija.model.Korisnik;
 import ba.vitez.estipendija.model.Prijava;
 import ba.vitez.estipendija.model.StatusPrijave;
 import ba.vitez.estipendija.model.Student;
+import ba.vitez.estipendija.model.TrazeniDokument;
 import ba.vitez.estipendija.model.Uloga;
 import ba.vitez.estipendija.service.ClanService;
 import ba.vitez.estipendija.service.PrijavaService;
@@ -57,12 +58,15 @@ public class PrijavaKonkursController {
         return "prijave/lista";
     }
 
-    /** GET /prijave/5: jedna prijava s domaćinstvom. */
+    /** GET /prijave/5: jedna prijava s domaćinstvom i dokumentima. */
     @GetMapping("/prijave/{id}")
     public String prikaz(@RequestAttribute("korisnik") Korisnik korisnik, @PathVariable("id") long id, Model model) {
         Prijava prijava = prijave.nadji(korisnik, id);
         List<Clan> domacinstvo = clanovi.zaPrijavu(id);
+        List<TrazeniDokument> dokumenti = prijave.dokumenti(id);
         model.addAttribute("prijava", prijava);
+        model.addAttribute("dokumenti", dokumenti);
+        model.addAttribute("nedostaje", prijave.stoNedostaje(prijava, dokumenti));
         model.addAttribute("clanovi", domacinstvo);
         model.addAttribute("prihodPoClanu", ClanService.prihodPoClanu(domacinstvo));
         model.addAttribute("mozeMijenjati", korisnik.jeStudent() && prijava.jeNacrt() && prijava.isKonkursOtvoren());
@@ -136,6 +140,17 @@ public class PrijavaKonkursController {
             odgovor.setStatus(422);
             return forma(model, id, prijava.getKonkursId(), prijava.getKonkurs(), unos);
         }
+    }
+
+    /** PUT /prijave/5/podnesi: podnošenje; nakon toga se prijava više ne mijenja. */
+    @PutMapping("/prijave/{id}/podnesi")
+    @Dozvoljeno(Uloga.STUDENT)
+    public String podnesi(@RequestAttribute("korisnik") Korisnik korisnik, @PathVariable("id") long id,
+                          RedirectAttributes poruke) {
+        prijave.nadji(korisnik, id);
+        prijave.podnesi(korisnik, id);
+        poruke.addFlashAttribute("poruka", "Prijava je podnesena.");
+        return "redirect:/prijave/" + id;
     }
 
     /** DELETE /prijave/5: brisanje nacrta. */

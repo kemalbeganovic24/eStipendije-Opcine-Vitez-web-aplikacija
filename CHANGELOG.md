@@ -1,5 +1,12 @@
 # Verzije
 
+## v0.6.0 – Dokumenti i podnošenje
+
+- PDF dokumenti uz prijavu u privatnom Cloudflare R2 bucketu
+- Provjera sadržaja i veličine PDF-a; svako otvaranje se bilježi u audit log
+- Podnošenje prijave s provjerom obaveznih podataka, prosjeka i dokumenata
+- Za R2 je potrebno `app.pohrana=r2` i `r2.` vrijednosti (vidi `application-local.properties.example`)
+
 ## v0.5.0 – Prijave na konkurs
 
 - Nacrt prijave popunjen podacima s profila: kreiranje, izmjena i brisanje
