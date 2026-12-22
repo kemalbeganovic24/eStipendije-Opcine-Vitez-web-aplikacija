@@ -1,0 +1,7 @@
+# Potrebno SAMO ako desktop aplikacija kod tebe nije podešena.
+# Kopiraj u application-local.properties i upiši prave vrijednosti. Taj fajl ne ide na GitHub.
+db.host=estipendija-db-estipendija-vitez.k.aivencloud.com
+db.port=20871
+db.username=OVDJE_KORISNIK
+db.password=OVDJE_LOZINKA
+db.truststorePassword=OVDJE_LOZINKA_TRUSTSTOREA

@@ -1,0 +1,40 @@
+# Push taga vX.Y.Z pokreće testove i zatim objavljuje GitHub Release s JAR fajlom.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  release:
+    name: Objava
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+      - name: Izgradnja
+        run: chmod +x mvnw && ./mvnw -B package -DskipTests
+      - name: Tag mora odgovarati verziji u pom.xml
+        run: test -f "target/estipendija-web-${GITHUB_REF_NAME#v}.jar"
+      - name: Opis verzije iz CHANGELOG.md
+        run: |
+          awk -v v="## $GITHUB_REF_NAME" 'index($0, v)==1 {p=1; next} /^## /{p=0} p' CHANGELOG.md > opis.md
+          test -s opis.md
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "target/estipendija-web-${GITHUB_REF_NAME#v}.jar" --title "$GITHUB_REF_NAME" --notes-file opis.md
