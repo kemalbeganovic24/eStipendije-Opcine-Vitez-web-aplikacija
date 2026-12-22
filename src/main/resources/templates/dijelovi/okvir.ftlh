@@ -26,7 +26,8 @@
 <#-- Glavni meni. Treća vrijednost su uloge koje vide stavku. -->
 <#macro meni>
 <#local stavke = [
-  ["/konkursi", "Konkursi", "ADMIN KOMISIJA STUDENT"]
+  ["/konkursi", "Konkursi", "ADMIN KOMISIJA STUDENT"],
+  ["/korisnici", "Korisnici", "ADMIN"]
 ]>
 <nav class="meni" aria-label="Glavni meni">
   <a class="brend" href="/"><img src="/img/logo.png" alt="" width="36" height="36"> eStipendija Vitez</a>

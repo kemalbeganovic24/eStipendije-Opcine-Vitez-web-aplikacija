@@ -1,8 +1,11 @@
 package ba.vitez.estipendija.dao;
 
 import ba.vitez.estipendija.model.Korisnik;
+import ba.vitez.estipendija.model.Uloga;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /** SQL za korisničke račune (tabele korisnici i uloge). */
 @Repository
@@ -47,5 +50,41 @@ public class KorisnikDao extends BazniDao {
                 WHERE id = ? AND aktivan = TRUE
                   AND (zakljucan_do IS NULL OR zakljucan_do <= UTC_TIMESTAMP(6))
                 """, id) == 1;
+    }
+
+    /** READ: lista računa s pretragom i filterom po ulozi. */
+    public List<Korisnik> nadjiSve(String pojam, Uloga uloga) {
+        return baza.query("SELECT " + KOLONE + ", k.zadnja_prijava_at" + IZ + """
+                WHERE (? = '' OR LOCATE(?, CONCAT_WS(' ', k.ime, k.prezime, k.korisnicko_ime, k.email)) > 0)
+                  AND (? IS NULL OR u.sifra = ?)
+                ORDER BY k.prezime, k.ime, k.id
+                """, red(Korisnik.class), pojam, pojam, naziv(uloga), naziv(uloga));
+    }
+
+    public Korisnik nadjiPoId(long id) {
+        return jedan("SELECT " + KOLONE + IZ + "WHERE k.id = ?", red(Korisnik.class), id);
+    }
+
+    /** CREATE: lozinka dolazi već hashirana. */
+    public long kreiraj(Korisnik k, String lozinkaHash, Uloga uloga) {
+        return dodaj("""
+                INSERT INTO korisnici (uloga_id, ime, prezime, korisnicko_ime, email, lozinka_hash)
+                VALUES ((SELECT id FROM uloge WHERE sifra = ?), ?, ?, ?, ?, ?)
+                """, uloga, k.getIme(), k.getPrezime(), k.getKorisnickoIme(), k.getEmail(), lozinkaHash);
+    }
+
+    public void izmijeni(long id, Korisnik k) {
+        baza.update("UPDATE korisnici SET ime = ?, prezime = ?, email = ?, aktivan = ? WHERE id = ?",
+                k.getIme(), k.getPrezime(), k.getEmail(), k.isAktivan(), id);
+    }
+
+    /** Nova lozinka ujedno otključava račun. */
+    public void postaviLozinku(long id, String lozinkaHash) {
+        baza.update("UPDATE korisnici SET lozinka_hash = ?, neuspjeli_pokusaji = 0, zakljucan_do = NULL WHERE id = ?",
+                lozinkaHash, id);
+    }
+
+    public void deaktiviraj(long id) {
+        baza.update("UPDATE korisnici SET aktivan = FALSE WHERE id = ?", id);
     }
 }

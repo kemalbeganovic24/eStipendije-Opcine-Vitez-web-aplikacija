@@ -1,5 +1,11 @@
 # Verzije
 
+## v0.3.0 – Korisnici
+
+- Lista korisnika s pretragom i filterom po ulozi
+- Kreiranje administratora i članova komisije, izmjena podataka i nova lozinka
+- Brisanje deaktivira račun, jer na njega pokazuju prijave i audit log
+
 ## v0.2.0 – Kategorije
 
 - Kategorije stipendija unutar konkursa: dodavanje, izmjena i brisanje

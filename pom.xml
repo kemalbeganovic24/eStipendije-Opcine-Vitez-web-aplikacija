@@ -13,7 +13,7 @@
 
     <groupId>ba.vitez</groupId>
     <artifactId>estipendija-web</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <name>eStipendija Vitez Web</name>
 
     <properties>
