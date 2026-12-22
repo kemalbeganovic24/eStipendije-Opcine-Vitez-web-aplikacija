@@ -1,5 +1,11 @@
 # Verzije
 
+## v0.5.0 – Prijave na konkurs
+
+- Nacrt prijave popunjen podacima s profila: kreiranje, izmjena i brisanje
+- Članovi domaćinstva i njihova primanja
+- Student vidi samo svoje prijave, komisija dodijeljene, administrator sve
+
 ## v0.4.0 – Registracija i profil
 
 - Registracija studenta s provjerom JMBG-a

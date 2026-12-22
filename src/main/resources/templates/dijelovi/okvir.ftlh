@@ -27,6 +27,7 @@
 <#macro meni>
 <#local stavke = [
   ["/konkursi", "Konkursi", "ADMIN KOMISIJA STUDENT"],
+  ["/prijave", "Prijave", "ADMIN KOMISIJA STUDENT"],
   ["/korisnici", "Korisnici", "ADMIN"],
   ["/profil", "Moj profil", "STUDENT"]
 ]>

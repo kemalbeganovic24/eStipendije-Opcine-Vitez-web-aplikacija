@@ -23,6 +23,11 @@ public class Konkurs {
         return status == StatusKonkursa.NACRT;
     }
 
+    /** Da li student u ovom trenutku može predati prijavu. */
+    public boolean primaPrijave(LocalDateTime sadaUtc) {
+        return status == StatusKonkursa.OTVOREN && !sadaUtc.isBefore(datumOd) && !sadaUtc.isAfter(datumDo);
+    }
+
     public long getId() {
         return id;
     }

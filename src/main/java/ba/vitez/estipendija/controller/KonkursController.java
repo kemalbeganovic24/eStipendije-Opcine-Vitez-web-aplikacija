@@ -58,6 +58,7 @@ public class KonkursController {
         Konkurs konkurs = konkursi.nadji(korisnik, id);
         model.addAttribute("konkurs", konkurs);
         model.addAttribute("kategorije", kategorije.zaKonkurs(id));
+        model.addAttribute("mozePrijaviti", korisnik.jeStudent() && konkurs.primaPrijave(Datumi.sadaUtc()));
         model.addAttribute("mozeMijenjati", korisnik.getUloga() == Uloga.ADMIN && konkurs.jeNacrt());
         return "konkursi/prikaz";
     }

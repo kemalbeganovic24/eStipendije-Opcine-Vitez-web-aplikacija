@@ -6,6 +6,7 @@
     <h1>${konkurs.naziv}</h1>
     <@o.status s=konkurs.status/>
   </div>
+  <#if mozePrijaviti><a class="dugme glavno" href="/prijave/nova?konkurs=${konkurs.id}">Prijavi se</a></#if>
   <#if mozeMijenjati>
     <div class="radnje">
       <a class="dugme" href="/konkursi/${konkurs.id}/uredi">Uredi</a>
