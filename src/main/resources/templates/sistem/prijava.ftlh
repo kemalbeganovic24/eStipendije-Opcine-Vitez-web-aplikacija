@@ -14,5 +14,6 @@
     </label>
     <button class="dugme glavno">Prijavi se</button>
   </form>
+  <p>Nemate račun? <a href="/registracija">Registracija studenta</a></p>
 </section>
 </@o.stranica>

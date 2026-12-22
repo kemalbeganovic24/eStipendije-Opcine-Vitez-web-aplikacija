@@ -1,5 +1,10 @@
 # Verzije
 
+## v0.4.0 – Registracija i profil
+
+- Registracija studenta s provjerom JMBG-a
+- Studentski profil: lični podaci, studij i račun za isplatu
+
 ## v0.3.0 – Korisnici
 
 - Lista korisnika s pretragom i filterom po ulozi
