@@ -5,6 +5,7 @@ import ba.vitez.estipendija.model.Konkurs;
 import ba.vitez.estipendija.model.Korisnik;
 import ba.vitez.estipendija.model.StatusKonkursa;
 import ba.vitez.estipendija.model.Uloga;
+import ba.vitez.estipendija.service.KategorijaService;
 import ba.vitez.estipendija.service.KonkursService;
 import ba.vitez.estipendija.util.Datumi;
 import ba.vitez.estipendija.util.GreskaUnosa;
@@ -31,9 +32,11 @@ import java.util.Map;
 public class KonkursController {
 
     private final KonkursService konkursi;
+    private final KategorijaService kategorije;
 
-    public KonkursController(KonkursService konkursi) {
+    public KonkursController(KonkursService konkursi, KategorijaService kategorije) {
         this.konkursi = konkursi;
+        this.kategorije = kategorije;
     }
 
     /** GET /konkursi: lista s pretragom. */
@@ -49,11 +52,12 @@ public class KonkursController {
         return "konkursi/lista";
     }
 
-    /** GET /konkursi/5: jedan konkurs. */
+    /** GET /konkursi/5: jedan konkurs s kategorijama. */
     @GetMapping("/konkursi/{id}")
     public String prikaz(@RequestAttribute("korisnik") Korisnik korisnik, @PathVariable("id") long id, Model model) {
         Konkurs konkurs = konkursi.nadji(korisnik, id);
         model.addAttribute("konkurs", konkurs);
+        model.addAttribute("kategorije", kategorije.zaKonkurs(id));
         model.addAttribute("mozeMijenjati", korisnik.getUloga() == Uloga.ADMIN && konkurs.jeNacrt());
         return "konkursi/prikaz";
     }

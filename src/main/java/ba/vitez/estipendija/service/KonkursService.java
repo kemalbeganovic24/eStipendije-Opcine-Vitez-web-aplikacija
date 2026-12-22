@@ -1,6 +1,7 @@
 package ba.vitez.estipendija.service;
 
 import ba.vitez.estipendija.dao.AuditDao;
+import ba.vitez.estipendija.dao.KategorijaDao;
 import ba.vitez.estipendija.dao.KonkursDao;
 import ba.vitez.estipendija.model.Konkurs;
 import ba.vitez.estipendija.model.Korisnik;
@@ -18,10 +19,12 @@ import java.util.Map;
 public class KonkursService {
 
     private final KonkursDao konkursi;
+    private final KategorijaDao kategorije;
     private final AuditDao audit;
 
-    public KonkursService(KonkursDao konkursi, AuditDao audit) {
+    public KonkursService(KonkursDao konkursi, KategorijaDao kategorije, AuditDao audit) {
         this.konkursi = konkursi;
+        this.kategorije = kategorije;
         this.audit = audit;
     }
 
@@ -61,6 +64,10 @@ public class KonkursService {
     public void izmijeni(Korisnik korisnik, long id, Map<String, String> unos) {
         Konkurs izmjene = KonkursValidacija.provjeri(unos);
         zakljucajNacrt(id);
+        int zbir = kategorije.zbirKvota(id, 0);
+        if (zbir > izmjene.getBrojStipendija()) {
+            throw new GreskaUnosa("Broj stipendija ne može biti manji od zbira kvota kategorija (" + zbir + ").");
+        }
         konkursi.izmijeni(id, izmjene, korisnik.getId());
         audit.zapisi(korisnik.getId(), "UPDATE", "konkursi", id, "Izmijenjeni podaci konkursa");
     }

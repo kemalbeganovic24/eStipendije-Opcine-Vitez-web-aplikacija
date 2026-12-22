@@ -26,6 +26,7 @@
     <div><dt>Rok za žalbe</dt><dd>${prikaz.vrijeme(konkurs.rokZalbi!"")}</dd></div>
   </dl>
 </section>
+<#include "../kategorije/tabela.ftlh">
 <#if mozeMijenjati>
   <p class="tiho">Kriterije, komisiju i otvaranje konkursa uređujete u desktop aplikaciji.</p>
 </#if>
