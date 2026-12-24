@@ -75,5 +75,8 @@ HTML forma zna poslati samo GET i POST. Za PUT i DELETE forma šalje POST na adr
 GitHub Actions tada pokreće testove i objavljuje release s JAR fajlom i opisom iz `CHANGELOG.md`.
 
 ## Tim
-
+Tim za desktop aplikaciju:
 Kemal Beganović, Emir Đelilbašić, Ramo Kozlić, Mugdin Krnjić. Politehnički fakultet Univerziteta u Zenici, 2026/2027.
+
+Tim za web aplikaciju:
+Kemal Beganović, Emir Đelilbašić, Ramo Kozlić. Politehnički fakultet Univerziteta u Zenici, 2026/2027.
