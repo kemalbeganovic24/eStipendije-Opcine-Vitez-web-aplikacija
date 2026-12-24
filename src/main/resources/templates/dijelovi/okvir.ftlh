@@ -1,7 +1,8 @@
 <#-- Zajednički dijelovi stranica. Upotreba: <#import "../dijelovi/okvir.ftlh" as o> -->
 
-<#-- Okvir svake stranice: zaglavlje, meni, poruka o uspjehu i podnožje. -->
-<#macro stranica naslov>
+<#-- Okvir svake stranice: zaglavlje, meni, poruka o uspjehu i podnožje.
+     Stranica s vlastitom klasom (npr. prijava) sama raspoređuje poruku i nema podnožje. -->
+<#macro stranica naslov klasa="">
 <!doctype html>
 <html lang="bs">
 <head>
@@ -10,14 +11,15 @@
   <title>${naslov} | eStipendija Vitez</title>
   <link rel="icon" href="/img/logo.png">
   <link rel="stylesheet" href="/css/stil.css">
+  <script src="/js/tema.js"></script>
   <script src="/js/potvrda.js" defer></script>
 </head>
-<body class="${korisnik???then('sa-menijem', 'bez-menija')}">
+<body class="<#if klasa?has_content>${klasa}<#else>${korisnik???then('sa-menijem', 'bez-menija')}</#if>">
 <#if korisnik??><@meni/></#if>
 <main>
-<#if poruka??><p class="obavijest uspjeh" role="status">${poruka}</p></#if>
+<#if poruka?? && !klasa?has_content><p class="obavijest uspjeh" role="status">${poruka}</p></#if>
 <#nested>
-<footer>eStipendija Vitez, web v${verzija!}</footer>
+<#if !klasa?has_content><footer>eStipendija Vitez, web v${verzija!}</footer></#if>
 </main>
 </body>
 </html>
@@ -41,6 +43,7 @@
   <div class="racun">
     <strong>${korisnik.punoIme}</strong>
     <span>${korisnik.uloga.naziv}</span>
+    <button type="button" class="dugme-meni" data-promijeni-temu>Tamna tema</button>
     <form method="post" action="/prijava?_method=DELETE"><button class="dugme-meni">Odjavi se</button></form>
   </div>
 </nav>

@@ -1,5 +1,10 @@
 # Verzije
 
+## v0.7.0 – Nova stranica za prijavu
+
+- Prijava izgleda isto kao u desktop aplikaciji
+- Svijetla i tamna tema na svim stranicama; izbor se pamti u pregledniku
+
 ## v0.6.0 – Dokumenti i podnošenje
 
 - PDF dokumenti uz prijavu u privatnom Cloudflare R2 bucketu
